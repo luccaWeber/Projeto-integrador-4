@@ -1,3 +1,4 @@
+import MobileDashboard from './components/MobileDashboard.jsx';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as Google from 'expo-auth-session/providers/google';
@@ -19,7 +20,7 @@ function LoginScreen({ navigation }) {
     if (response?.type === 'success') {
       // token: response.authentication.accessToken ou idToken
       // aqui você pode buscar info do usuário ou apenas navegar
-      navigation.replace('About');
+      navigation.replace('Dashboard');
     }
   }, [response]);
 
@@ -52,6 +53,7 @@ export default function App() {
       <Stack.Navigator initialRouteName="Login" screenOptions={{headerShown:false}}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="About" component={AboutScreen} />
+        <Stack.Screen name="Dashboard" component={MobileDashboard} />
       </Stack.Navigator>
     </NavigationContainer>
   );
